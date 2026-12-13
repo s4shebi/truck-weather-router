@@ -26,13 +26,13 @@ hosts = [h.strip() for h in os.getenv("ALLOWED_HOSTS", "").split(",") if h.strip
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
     hosts.append(os.environ["RENDER_EXTERNAL_HOSTNAME"])
 secret = os.getenv("SECRET_KEY")
-if PRODUCTION and (not secret or len(secret) < 40 or not hosts or "*" in hosts):
+if PRODUCTION and (not secret or len(secret) < 32 or not hosts or "*" in hosts):
     raise RuntimeError(
         "Production requires a strong SECRET_KEY and an explicit hostname."
     )
 
 settings.configure(
-    # Render generates 32 random bytes in base64. Normalize to a fixed-length Django key.
+    # Render offers different random secret formats. Normalize to a fixed-length Django key.
     SECRET_KEY=hashlib.sha512((secret or secrets.token_hex(32)).encode()).hexdigest(),
     ROOT_URLCONF=__name__,
     DEBUG=False,

@@ -111,7 +111,7 @@ gunicorn --bind "0.0.0.0:$PORT" --workers 1 --threads 4 --timeout 120 wsgi:appli
 
 The build installs pinned Python packages and the npm lockfile, runs tests, bundles the frontend and checks Django deployment settings. Django serves only the explicit entry and bundled asset paths. Gzip and revalidation are enabled. The health check requires all three files.
 
-Production requires `PRODUCTION=1`, a random `SECRET_KEY` of at least 40 characters, and an exact `RENDER_EXTERNAL_HOSTNAME` supplied by Render or comma-separated `ALLOWED_HOSTS` for custom domains. Set `PORT` through the host. Never commit secrets. DEBUG is false. Only expose production behind a trusted HTTPS proxy that replaces X-Forwarded-Proto. HSTS includes subdomains, so use a dedicated HTTPS hostname.
+Production requires `PRODUCTION=1`, a random `SECRET_KEY` of at least 32 characters, and an exact `RENDER_EXTERNAL_HOSTNAME` supplied by Render or comma-separated `ALLOWED_HOSTS` for custom domains. Set `PORT` through the host. Never commit secrets. DEBUG is false. Only expose production behind a trusted HTTPS proxy that replaces X-Forwarded-Proto. HSTS includes subdomains, so use a dedicated HTTPS hostname.
 
 To reproduce deployment checks locally in an activated virtual environment without changing local startup settings:
 
@@ -134,9 +134,12 @@ The React and Django app covers trip inputs, three requested alternatives where 
 
 ## Owner Actions Required
 
-1. Sign in to [Render](https://dashboard.render.com/) or create an account with GitHub. Complete any verification yourself. Use a free workspace.
-2. Open [Deploy this repository](https://render.com/deploy?repo=https://github.com/s4shebi/truck-weather-router). Alternatively select **New → Blueprint**, authorize the Render GitHub app for only **s4shebi/truck-weather-router**, then click **Connect**.
-3. Use blueprint name **truck-weather-router**, branch **main**, and root file **render.yaml**. Confirm the preview lists exactly one **Free** web service and no paid resources. Stop if billing or an upgrade is required. Click **Deploy Blueprint**. Render generates the secret and hostname automatically.
-4. Wait for **Live**, then share the assigned HTTPS URL for verification. Do not send passwords, access tokens or secret values. The release check is `BASE_URL=https://YOUR-HOST LIVE=1 node smoke.mjs` using the exact origin without a trailing slash. Confirm the health URL, map, ETAs, forecast and all three intervals before adding the link above.
+Render sign-in and GitHub publication are complete. The Blueprint wizard requested a payment card. The alternative below uses the Free plan. Do not create a duplicate service.
+
+1. Check [Render](https://dashboard.render.com/) for an existing truck-weather-router service. If absent, use [New Web Service](https://dashboard.render.com/web/new) → **Public Git Repository** and paste https://github.com/s4shebi/truck-weather-router.
+2. Choose Python 3, main, Free ($0), the build and start commands above and /healthz. Add PRODUCTION=1, PYTHON_VERSION=3.12.16, NODE_VERSION=22.22.0 and use Generate for SECRET_KEY. Leave the secret private. Select **Deploy web service**. Stop if a paid plan is required.
+3. If Render requires identity or card verification, review that prompt personally. Never send credentials or card details through chat. For GitHub-connected deploys, restrict the Render app to this repository only and check **Settings → Auto-Deploy → On Commit**.
+4. When the service becomes Live, share its public HTTPS URL for verification. The release check is `BASE_URL=https://YOUR-HOST LIVE=1 node smoke.mjs` using the exact origin without a trailing slash.
+
 5. Open [Loom](https://www.loom.com/), sign in, check your available recording duration and follow the [7½-minute script](docs/walkthrough.md). Record the hosted app and code without exposing account settings. Set the video to a reviewer-accessible sharing mode, verify it in a private window and share the URL.
 6. Add the verified links above and in the [submission draft](docs/submission.md). Check the three links in a signed-out browser before sending the submission.
