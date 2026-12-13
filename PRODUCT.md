@@ -1,0 +1,2 @@
+# Truck Weather Router
+Drivers comparing a planned trip need to see which road avoids unacceptable weather for their load, how much longer it takes, and when conditions change. The map and comparison should stay usable together on desktop and easy to move between on a phone. Clearly distinguish example data, arrival-time risk and forecast exploration. General driving routes do not include truck restrictions.

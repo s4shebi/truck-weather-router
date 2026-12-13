@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.91.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "esbuild main.jsx --bundle --minify --loader:.woff2=dataurl --loader:.png=dataurl --outdir=dist",
+    "test": "node --test"
+  }
+}

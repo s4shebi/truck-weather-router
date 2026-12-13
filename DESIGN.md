@@ -1,0 +1,2 @@
+# Route comparison
+Use a dark road atlas with bright numbered or lettered routes. Manrope labels, near-white times and lime actions sit on charcoal. Route identity stays consistent from the sidebar to the map. Reserve green through violet for weather severity. Pair color with text. Use a single forecast transport with playback and a time scrubber. Keep the selected route and departure context visible during forecast exploration.
