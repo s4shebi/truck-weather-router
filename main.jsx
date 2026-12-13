@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Weight,
   MapPin,
+  Moon,
+  Sun,
 } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 import "@fontsource-variable/manrope/index.css";
@@ -154,7 +156,18 @@ function explain(best, routes) {
 function App({ example }) {
   const [result, set] = useState(example),
     [index, select] = useState(example.best?.index ?? 0),
-    [editing, edit] = useState(false);
+    [editing, edit] = useState(false),
+    [theme, setTheme] = useState(
+      () => document.documentElement.dataset.theme || "light",
+    );
+  React.useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      /* storage can be blocked */
+    }
+  }, [theme]);
   const { routes, trip, best } = result;
   const active = routes[index];
   const peak = (key) =>
@@ -183,6 +196,18 @@ function App({ example }) {
             </a>
           )}
         </span>
+        <button
+          className="theme"
+          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+          aria-label={
+            theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+          }
+          title={
+            theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+          }
+        >
+          {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+        </button>
         <button
           className="help"
           onClick={() => help.current.showModal()}

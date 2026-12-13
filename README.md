@@ -4,7 +4,7 @@ Compare up to three driving routes by the weather a truck is expected to encount
 
 [Source](https://github.com/s4shebi/truck-weather-router) · [Walkthrough script](docs/walkthrough.md) · [Release steps](#owner-actions-required)
 
-**Public app** — Awaiting Render deployment and HTTPS verification.<br>
+**Public app** — [truck-weather-router-47cm.onrender.com](https://truck-weather-router-47cm.onrender.com/)<br>
 **Loom** — Awaiting the owner's recording.
 
 ![Simulated Chicago to Denver route comparison on desktop](docs/overview.png)
@@ -17,7 +17,7 @@ Compare up to three driving routes by the weather a truck is expected to encount
 
 ## Using the planner
 
-1. The initial Chicago–Denver example uses saved OSRM geometries and simulated weather. Its ETAs are proportional to distance. The base map still needs internet access.
+1. The planner opens in a light porcelain theme. Use the moon or sun button in the header to switch themes. The browser saves your choice. The initial Chicago–Denver example uses saved OSRM geometries and simulated weather. Its ETAs are proportional to distance. The base map still needs internet access.
 2. Choose **Plan a live trip**. Enter the two locations, local departure, load in pounds and an interval of 10, 25 or 50 miles. All times use the browser's displayed time zone.
 3. Select a route or its letter on the map. Open the route details for mileage by risk and peak conditions. Select a checkpoint for its ETA, temperature, wind and precipitation. **Show all checkpoints** also displays the other routes' markers.
 4. Play or scrub the heatmap from departure through +48 hours. The colored corridor represents one hour along the selected route. The dots always represent weather at each checkpoint's own ETA. Changing the slider does not change the departure or ranking.
@@ -134,12 +134,9 @@ The React and Django app covers trip inputs, three requested alternatives where 
 
 ## Owner Actions Required
 
-Render sign-in and GitHub publication are complete. The Blueprint wizard requested a payment card. The alternative below uses the Free plan. Do not create a duplicate service.
+The service is live at [truck-weather-router-47cm.onrender.com](https://truck-weather-router-47cm.onrender.com/) on the Free plan. Do not create a duplicate service. The free instance may sleep when idle, so allow time for a cold start.
 
-1. Check [Render](https://dashboard.render.com/) for an existing truck-weather-router service. If absent, use [New Web Service](https://dashboard.render.com/web/new) → **Public Git Repository** and paste https://github.com/s4shebi/truck-weather-router.
-2. Choose Python 3, main, Free ($0), the build and start commands above and /healthz. Add PRODUCTION=1, PYTHON_VERSION=3.12.16, NODE_VERSION=22.22.0 and use Generate for SECRET_KEY. Leave the secret private. Select **Deploy web service**. Stop if a paid plan is required.
-3. If Render requires identity or card verification, review that prompt personally. Never send credentials or card details through chat. For GitHub-connected deploys, restrict the Render app to this repository only and check **Settings → Auto-Deploy → On Commit**.
-4. When the service becomes Live, share its public HTTPS URL for verification. The release check is `BASE_URL=https://YOUR-HOST LIVE=1 node smoke.mjs` using the exact origin without a trailing slash.
-
-5. Open [Loom](https://www.loom.com/), sign in, check your available recording duration and follow the [7½-minute script](docs/walkthrough.md). Record the hosted app and code without exposing account settings. Set the video to a reviewer-accessible sharing mode, verify it in a private window and share the URL.
-6. Add the verified links above and in the [submission draft](docs/submission.md). Check the three links in a signed-out browser before sending the submission.
+1. Confirm the live service in [Render](https://dashboard.render.com/) and keep PRODUCTION=1, PYTHON_VERSION=3.12.16, NODE_VERSION=22.22.0 and a private SECRET_KEY. Check **Settings → Auto-Deploy → On Commit**.
+2. Run the release check from the repository with the exact origin and no trailing slash: `BASE_URL=https://truck-weather-router-47cm.onrender.com LIVE=1 node smoke.mjs`. Share the public HTTPS URL after it passes.
+3. Open [Loom](https://www.loom.com/), sign in, check your available recording duration and follow the [7½-minute script](docs/walkthrough.md). Record the hosted app and code without exposing account settings. Set the video to a reviewer-accessible sharing mode, verify it in a private window and share the URL.
+4. Add the verified links above and in the [submission draft](docs/submission.md). Check the three links in a signed-out browser before sending the submission.

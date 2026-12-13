@@ -1,12 +1,60 @@
 :root {
+  color-scheme: light;
+  --bg: #f5f2ec;
+  --panel: #ffffff;
+  --line: #ddd7cd;
+  --muted: #5e6673;
+  --lime: #c0f876;
+  --accent: #4f6f12;
+  --accent-soft: #e4f0d0;
+  --ink: #1b2027;
+  --text2: #46505e;
+  --hover: #00000008;
+  --hover-strong: #00000012;
+  --selected: #e9efe2;
+  --input-line: #cbc4b7;
+  --glass: #ffffffeb;
+  --shadow: 0 8px 28px #00000014;
+  --backdrop: #f5f2eccc;
+  --alert: #b3202f;
+  --status: #8a5a00;
+  --switch-off: #a8afa8;
+  --knob: #ffffff;
+  --map-bg: #e9e4da;
+  --attribution-bg: #ffffffd9;
+  --attribution-ink: #45505c;
+  --tooltip-bg: #ffffff;
+  --font: "Manrope Variable", sans-serif;
+}
+html[data-theme="dark"] {
   color-scheme: dark;
   --bg: #11151c;
   --panel: #1b212c;
   --line: #323a47;
   --muted: #a9b5c6;
-  --lime: #c0f876;
+  --accent: #c0f876;
+  --accent-soft: #263728;
   --ink: #f3f6fb;
-  --font: "Manrope Variable", sans-serif;
+  --text2: #cfdae8;
+  --hover: #ffffff08;
+  --hover-strong: #333e4c;
+  --selected: #202833;
+  --input-line: #455164;
+  --glass: #161c25f5;
+  --shadow: 0 8px 28px #0004;
+  --backdrop: #06090ec9;
+  --alert: #ff96a2;
+  --status: #ffcf56;
+  --switch-off: #636d7a;
+  --knob: #101820;
+  --map-bg: #141b22;
+  --attribution-bg: #11151ccc;
+  --attribution-ink: #b3c5d9;
+  --tooltip-bg: #f6f9ff;
+}
+html[data-theme="dark"] .leaflet-tile-pane {
+  filter: invert(1) grayscale(0.9) brightness(1.35) contrast(0.89) sepia(0.45)
+    hue-rotate(166deg) saturate(1.8);
 }
 * {
   box-sizing: border-box;
@@ -40,7 +88,7 @@ button:disabled {
   cursor: default;
 }
 :focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 ::selection {
@@ -52,6 +100,7 @@ header,
 .primary,
 .mode,
 .help,
+.theme,
 .back,
 .choices,
 .ticks,
@@ -99,9 +148,14 @@ h1 {
   font-weight: 800;
 }
 .mode,
-.help {
+.help,
+.theme {
   font-size: 13px;
-  color: #cfdae8;
+  color: var(--text2);
+}
+.theme {
+  padding: 6px;
+  margin-right: 4px;
 }
 .mode {
   margin-left: auto;
@@ -119,8 +173,9 @@ i {
   background: var(--lime);
 }
 .help:hover,
+.theme:hover,
 .back:hover {
-  color: var(--lime);
+  color: var(--accent);
 }
 main {
   height: calc(100dvh - 68px);
@@ -132,7 +187,7 @@ aside {
   overflow: auto;
   border-right: 1px solid var(--line);
   scrollbar-width: thin;
-  scrollbar-color: #435064 transparent;
+  scrollbar-color: var(--input-line) transparent;
   overflow-wrap: anywhere;
 }
 
@@ -144,7 +199,7 @@ h2 {
   line-height: 1.25;
 }
 h2 svg {
-  color: var(--lime);
+  color: var(--accent);
   vertical-align: middle;
   margin: 0 3px;
 }
@@ -158,7 +213,7 @@ footer,
 p svg {
   width: 16px;
   height: 16px;
-  color: #bfcede;
+  color: var(--text2);
 }
 .row svg:not(:first-child) {
   margin-left: 9px;
@@ -204,10 +259,10 @@ h3 {
   transition: background 0.2s;
 }
 .route:hover {
-  background: #ffffff08;
+  background: var(--hover);
 }
 .route[aria-pressed="true"] {
-  background: #202833;
+  background: var(--selected);
 }
 .route:not([aria-pressed="true"]) .letter {
   background: transparent;
@@ -254,13 +309,13 @@ details strong {
 small {
   font-size: 11px;
   margin-left: auto;
-  color: var(--lime);
+  color: var(--accent);
   gap: 4px;
 }
 .meta {
   font-size: 12px;
   font-weight: 600;
-  color: #c0ccdb;
+  color: var(--text2);
   margin: 7px 0 0;
 }
 .meta b {
@@ -291,7 +346,7 @@ dialog {
   padding: 24px;
 }
 dialog::backdrop {
-  background: #06090ec9;
+  background: var(--backdrop);
 }
 table {
   width: 100%;
@@ -308,10 +363,10 @@ th {
   margin: 0 0 20px;
 }
 .swap {
-  background: #262e39;
+  background: var(--selected);
 }
 [role="alert"] {
-  color: #ff96a2;
+  color: var(--alert);
 }
 .mapbox {
   isolation: isolate;
@@ -321,18 +376,14 @@ th {
 #map {
   position: absolute;
   inset: 0;
-  background: #141b22;
+  background: var(--map-bg);
   font-family: var(--font);
-}
-.leaflet-tile-pane {
-  filter: invert(1) grayscale(0.9) brightness(1.35) contrast(0.89) sepia(0.45)
-    hue-rotate(166deg) saturate(1.8);
 }
 .leaflet-heat-pane {
   filter: blur(14px);
 }
 .leaflet-tooltip.city {
-  background: #f6f9ff;
+  background: var(--tooltip-bg);
   color: #121921;
   border: 0;
   padding: 6px 11px;
@@ -341,7 +392,7 @@ th {
   opacity: 1 !important;
 }
 .city.leaflet-tooltip-top:before {
-  border-top-color: #f6f9ff;
+  border-top-color: var(--tooltip-bg);
 }
 .tag span {
   width: max-content;
@@ -353,29 +404,29 @@ th {
   font-weight: 800;
   border-radius: 7px;
   transform: translateX(calc(16px - 50%));
-  box-shadow: 0 4px 12px #0006;
+  box-shadow: 0 4px 12px var(--shadow);
 }
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
   background: var(--panel);
-  color: white;
+  color: var(--ink);
 }
 .leaflet-popup-content {
   line-height: 1.7;
 }
 .leaflet-control-attribution.leaflet-control {
-  background: #11151ccc;
-  color: #b3c5d9;
+  background: var(--attribution-bg);
+  color: var(--attribution-ink);
 }
 .leaflet-control-attribution a {
-  color: #c5d6e9;
+  color: var(--attribution-ink);
 }
 .fit,
 .forecast,
 .peaks,
 .leaflet-control-zoom.leaflet-bar {
-  background: #161c25f5;
-  box-shadow: 0 8px 28px #0004;
+  background: var(--glass);
+  box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
   border-radius: 15px;
 }
@@ -395,7 +446,7 @@ th {
   height: 39px;
   line-height: 39px;
   background: transparent;
-  color: white;
+  color: var(--ink);
   border-color: var(--line);
 }
 .fit {
@@ -407,7 +458,7 @@ th {
 }
 .fit:hover,
 #map .leaflet-control-zoom a:hover {
-  background: #333e4c;
+  background: var(--hover-strong);
 }
 .forecast {
   bottom: 30px;
@@ -421,11 +472,11 @@ th {
 }
 .timestamp {
   margin-left: auto;
-  color: #c6d1df;
+  color: var(--text2);
   font-size: 13px;
 }
 .timestamp b {
-  color: var(--lime);
+  color: var(--accent);
   margin-left: 6px;
 }
 input[type="checkbox"] {
@@ -433,7 +484,7 @@ input[type="checkbox"] {
   border-radius: 22px;
   width: 34px;
   padding: 3px;
-  background: #636d7a;
+  background: var(--switch-off);
   margin: 0;
 }
 input[type="checkbox"]:checked {
@@ -445,7 +496,7 @@ input[type="checkbox"]:before {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #101820;
+  background: var(--knob);
 }
 input:checked:before {
   margin-left: auto;
@@ -476,7 +527,7 @@ input[type="range"] {
   border-top: 1px solid var(--line);
   padding-top: 10px;
   font-size: 12px;
-  color: #d4deeb;
+  color: var(--text2);
 }
 .legend i {
   margin-right: 6px;
@@ -497,7 +548,7 @@ label input:not([type="radio"]) {
   display: block;
   width: 100%;
   margin-top: 6px;
-  border: 1px solid #455164;
+  border: 1px solid var(--input-line);
   border-radius: 8px;
   background: var(--panel);
   padding: 11px;
@@ -508,7 +559,7 @@ label input:not([type="radio"]) {
   position: absolute;
   top: 80px;
   right: 12px;
-  border: 1px solid #455164;
+  border: 1px solid var(--input-line);
   padding: 6px;
   border-radius: 50%;
   display: flex;
@@ -517,7 +568,7 @@ label input:not([type="radio"]) {
   flex: 1;
   position: relative;
   text-align: center;
-  border: 1px solid #455164;
+  border: 1px solid var(--input-line);
   padding: 9px 0;
   border-radius: 8px;
   cursor: pointer;
@@ -528,12 +579,12 @@ label input:not([type="radio"]) {
   opacity: 0;
 }
 .choices label:has(:checked) {
-  background: #263728;
-  color: var(--lime);
-  border-color: var(--lime);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .choices label:focus-within {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--accent);
 }
 @media (max-width: 960px) {
   .forecast {
@@ -605,7 +656,7 @@ label input:not([type="radio"]) {
   }
   .sub a {
     display: block;
-    color: var(--lime);
+    color: var(--accent);
     font-weight: 700;
   }
 
@@ -680,13 +731,13 @@ label input:not([type="radio"]) {
 .all-points:hover,
 .all-points[aria-pressed="true"],
 dialog a {
-  color: var(--lime);
+  color: var(--accent);
 }
 .mode a {
   color: inherit;
 }
 [role="status"] {
-  color: #ffcf56;
+  color: var(--status);
 }
 @media (max-width: 800px) {
   .all-points {
